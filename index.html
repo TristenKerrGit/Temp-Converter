@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Temp Converter!</title>
+        <link rel="stylesheet" href="css/main.css">
+    </head>
+    <body>
+
+        <br><br>
+
+        <h1>TEMP CONVERTER YIPPEE!!!</h1>
+
+        <br><br><br>
+
+        <div>
+            <span>
+                <p>
+                    <input type="text" value="0" id="startingValue" style="text-align: center;">
+                </p>
+            </span>
+            <span>
+                <p id="endingValue"></p>
+            </span>
+            <span>
+                <button id="farhToCelc" onclick="calculate('f2C')">F to C</button>
+                <button id="farhToKelv" onclick="calculate('f2K')">F to K</button>
+                <button id="celcToFarh" onclick="calculate('c2F')">C to F</button>
+                <button id="celcToKelv" onclick="calculate('c2K')">C to K</button>
+                <button id="kelvToCelc" onclick="calculate('k2C')">K to C</button>
+                <button id="kelvToFarh" onclick="calculate('k2F')">K to F</button>
+            </span>
+        </div>
+
+        <script>
+            function calculate(type) {
+
+                let x = Number(document.getElementById("startingValue").value);
+
+                let finalAnswer;
+
+                if (type == 'f2C') {
+                    finalAnswer = x + "°" + " Fahrenheit to Celsius is: " + ((x - 32) * (5 / 9)).toFixed(2) + "°";
+
+                } else if (type == 'f2K') {
+                    finalAnswer = x + "°" + " Fahrenheit to Kelvin is: " + (((x - 32) * (5 / 9)) + 273.15).toFixed(2) + "°";
+
+                } else if (type == 'c2F') {
+                    finalAnswer = x + "°" + " Celsius to Fahrenheit is: " + ((x * (9 / 5)) + 32).toFixed(2) + "°";
+
+                } else if (type == 'c2K') {
+                    finalAnswer = x + "°" + " Celsius to Kelvin is: " + (x + 273.15).toFixed(2) + "°";
+
+                } else if (type == 'k2C') {
+                    finalAnswer = x + "°" + " Kelvin to Celsius is: " + (x - 273.15).toFixed(2) + "°";
+
+                } else if (type == 'k2F') {
+                    finalAnswer = x + "°" + " Kelvin to Fahrenheit is: " + (((x - 273.15) * (9 / 5)) + 32).toFixed(2) + "°";
+                }
+
+                document.getElementById("endingValue").innerHTML = "The Conversion of " + finalAnswer;
+            }
+        </script>
+
+    </body>
+</html>
